@@ -10,7 +10,24 @@
   <rights>All rights reserved 2026, 时安</rights>
   <subtitle>AI智能体与工业智能的工程笔记</subtitle>
   <title>AWK博客</title>
-  <updated>2026-10-12T02:42:10.525Z</updated>
+  <updated>2026-12-02T13:04:38.522Z</updated>
+  <entry>
+    <author>
+      <name>时安</name>
+    </author>
+    <category term="读书笔记" scheme="https://awk001.github.io/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/"/>
+    <content>
+      <![CDATA[<h3 id="LED实验"><a href="#LED实验" class="headerlink" title="LED实验"></a>LED实验</h3><p>在已经安装CH340或CH341驱动之后，并且有ESP32的<strong>Micropython</strong>的开发环境，那么可以进行实验步骤。</p><h4 id="实验名称：点亮第一个LED"><a href="#实验名称：点亮第一个LED" class="headerlink" title="实验名称：点亮第一个LED"></a>实验名称：点亮第一个LED</h4><p>接线说明： LED模块 – ESP32 IO<br>    D1   —-     15</p><h5 id="1、LED常亮"><a href="#1、LED常亮" class="headerlink" title="1、LED常亮"></a>1、LED常亮</h5><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> machine <span class="hljs-keyword">import</span> Pin<br><br>led1=Pin(<span class="hljs-number">15</span>, Pin.OUT) <span class="hljs-comment"># 输出口插入15</span><br>led1.value(<span class="hljs-number">1</span>) <span class="hljs-comment"># 1表示常亮，0表示关闭</span><br></code></pre></td></tr></table></figure><p><img src="/posts/ESP32%E5%AD%A6%E4%B9%A0/image-20261202191137021.png" alt="image-20261202191137021"  data-tag='post-image' onload='this.onload=null;this.style.opacity=1;' loading="lazy" onerror='this.onerror=null;this.src="/img/404.jpg"'></p><h5 id="2、LED闪烁"><a href="#2、LED闪烁" class="headerlink" title="2、LED闪烁"></a>2、LED闪烁</h5><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> machine <span class="hljs-keyword">import</span> Pin<br><span class="hljs-keyword">import</span> time<br><br>led1=Pin(<span class="hljs-number">15</span>,Pin.OUT)<br><span class="hljs-comment"># 控制LED灯亮0.5秒，灭0.5秒，无限循环</span><br><span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:<br>    led1.value(<span class="hljs-number">1</span>)<br>    time.sleep(<span class="hljs-number">0.5</span>)<br>    led1.value(<span class="hljs-number">0</span>)<br>    time.sleep(<span class="hljs-number">0.5</span>)<br></code></pre></td></tr></table></figure><h5 id="3、LED流水灯"><a href="#3、LED流水灯" class="headerlink" title="3、LED流水灯"></a>3、LED流水灯</h5><p><img src="/posts/ESP32%E5%AD%A6%E4%B9%A0/image-20261202200922885.png" alt="image-20261202200922885"  data-tag='post-image' onload='this.onload=null;this.style.opacity=1;' loading="lazy" onerror='this.onerror=null;this.src="/img/404.jpg"'></p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> machine <span class="hljs-keyword">import</span> Pin<br><span class="hljs-keyword">import</span> time<br><br>led_pin=[<span class="hljs-number">15</span>, <span class="hljs-number">2</span>, <span class="hljs-number">0</span>, <span class="hljs-number">4</span>, <span class="hljs-number">16</span>, <span class="hljs-number">17</span>, <span class="hljs-number">5</span>, <span class="hljs-number">18</span>]<br>leds=[]<br><br><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">8</span>):<br>    leds.append(Pin(led_pin[i], Pin.OUT))<br>    <br><br><span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:<br>    <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">8</span>):<br>        leds[n].value(<span class="hljs-number">0</span>)<br>    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:<br>        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">8</span>):<br>            leds[j].value(<span class="hljs-number">1</span>)<br>            time.sleep(<span class="hljs-number">0.05</span>)<br>        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">8</span>):<br>            leds[j].value(<span class="hljs-number">0</span>)<br>            time.sleep(<span class="hljs-number">0.05</span>)<br></code></pre></td></tr></table></figure><h5 id="4、蜂鸣器"><a href="#4、蜂鸣器" class="headerlink" title="4、蜂鸣器"></a>4、蜂鸣器</h5><p><img src="/posts/ESP32%E5%AD%A6%E4%B9%A0/image-20261202204516729.png" alt="image-20261202204516729"  data-tag='post-image' onload='this.onload=null;this.style.opacity=1;' loading="lazy" onerror='this.onerror=null;this.src="/img/404.jpg"'></p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> machine <span class="hljs-keyword">import</span> Pin<br><span class="hljs-keyword">import</span> time<br><br>beep=Pin(<span class="hljs-number">25</span>, Pin.OUT) <br><br><br><span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:<br>    i = <span class="hljs-number">0</span><br>    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:<br>        i = <span class="hljs-keyword">not</span> i<br>        beep.value(i)<br>        time.sleep_us(<span class="hljs-number">250</span>)  <span class="hljs-comment"># 脉冲频率为2KHz </span><br></code></pre></td></tr></table></figure>]]>
+    </content>
+    <id>https://awk001.github.io/posts/ESP32%E5%AD%A6%E4%B9%A0/</id>
+    <link href="https://awk001.github.io/posts/ESP32%E5%AD%A6%E4%B9%A0/"/>
+    <published>2026-12-02T10:30:00.000Z</published>
+    <summary>
+      <![CDATA[<h3 id="LED实验"><a href="#LED实验" class="headerlink" title="LED实验"></a>LED实验</h3><p>在已经安装CH340或CH341驱动之后，并且有ESP32的<strong>Micropython</strong>]]>
+    </summary>
+    <title>ESP32学习与设计</title>
+    <updated>2026-12-02T13:04:38.522Z</updated>
+  </entry>
   <entry>
     <author>
       <name>时安</name>
@@ -398,27 +415,5 @@
     </summary>
     <title>《Agent Skills开发实战》· 总目录</title>
     <updated>2026-10-12T02:42:10.547Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>时安</name>
-    </author>
-    <category term="读书笔记" scheme="https://awk001.github.io/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/"/>
-    <category term="SpecKit实战AI编程全流程落地" scheme="https://awk001.github.io/categories/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/SpecKit%E5%AE%9E%E6%88%98AI%E7%BC%96%E7%A8%8B%E5%85%A8%E6%B5%81%E7%A8%8B%E8%90%BD%E5%9C%B0/"/>
-    <category term="AI 工程实践" scheme="https://awk001.github.io/tags/AI-%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/"/>
-    <content>
-      <![CDATA[<blockquote><p>规范驱动开发（SDD）是应对 AI 编程代理挑战的方法论。本书聚焦 Spec-Kit，从理论基础、核心概念到环境配置与实战案例，展示如何用标准化流程提升代码质量、可维护性与团队协作效率。</p></blockquote><h2 id="关于这本书"><a href="#关于这本书" class="headerlink" title="关于这本书"></a>关于这本书</h2><ul><li><strong>作者</strong>：黄桂钊、茹炳晟</li><li><strong>出版社</strong>：人民邮电出版社</li><li><strong>出版时间</strong>：2026-08</li><li><strong>结构</strong>：共 9 章</li></ul><h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><a href="/posts/spec-ch01/" title="第 1 章 AI编程的范式转移">第1章 AI编程的范式转移</a><a href="/posts/spec-ch02/" title="第 2 章 深入理解 Spec-Kit">第2章 深入理解 Spec-Kit</a><a href="/posts/spec-ch03/" title="第 3 章 环境配置与AI编程代理">第3章 环境配置与AI编程代理</a><a href="/posts/spec-ch04/" title="第 4 章 【基础】组件驱动开发：用户名片组件">第4章 【基础】组件驱动开发：用户名片组件</a><a href="/posts/spec-ch05/" title="第 5 章 【进阶】状态管理：任务看板">第5章 【进阶】状态管理：任务看板</a><a href="/posts/spec-ch06/" title="第 6 章 【基础】构建后端API与前后端联调">第6章 【基础】构建后端API与前后端联调</a><a href="/posts/spec-ch07/" title="第 7 章 【进阶】安全加固与前后端联调">第7章 【进阶】安全加固与前后端联调</a><a href="/posts/spec-ch08/" title="第 8 章 存量系统 Spec-Kit 开发实践">第8章 存量系统 Spec-Kit 开发实践</a><a href="/posts/spec-ch09/" title="第 9 章 从氛围编程到 SDD，必由之路与未来图景">第9章 从氛围编程到 SDD，必由之路与未来图景</a><h2 id="阅读说明"><a href="#阅读说明" class="headerlink" title="阅读说明"></a>阅读说明</h2><p>以下按原书章节结构梳理书中内容，便于逐章阅读；各章隐藏于列表、仅可通过本目录调用。</p><hr><p>返回书架：<a href="/posts/spec-index/" title="《Spec-Kit实战：AI编程全流程落地》· 总目录">《Spec-Kit实战：AI编程全流程落地》总目录</a></p>]]>
-    </content>
-    <id>https://awk001.github.io/posts/spec-index/</id>
-    <link href="https://awk001.github.io/posts/spec-index/"/>
-    <published>2026-10-11T01:30:00.000Z</published>
-    <summary>
-      <![CDATA[<blockquote>
-<p>规范驱动开发（SDD）是应对 AI 编程代理挑战的方法论。本书聚焦 Spec-Kit，从理论基础、核心概念到环境配置与实战案例，展示如何用标准化流程提升代码质量、可维护性与团队协作效率。</p>
-</blockquote>
-<h2 id="关于这本]]>
-    </summary>
-    <title>《Spec-Kit实战：AI编程全流程落地》· 总目录</title>
-    <updated>2026-10-12T02:42:10.557Z</updated>
   </entry>
 </feed>
